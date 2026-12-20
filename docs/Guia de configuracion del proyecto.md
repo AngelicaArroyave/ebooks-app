@@ -827,6 +827,12 @@ users ──< orders >── books ──< book_authors >── authors
 
 **`.github/workflows/ci.yml`**: en cada push y pull request, por separado para `backend` y `frontend`: `npm ci`, `npm run lint`, `npm run typecheck` (o `tsc -b` en el front), `npm test`, `npm run build`.
 
+Incluye `npm audit --audit-level=high` como paso adicional en cada job. Se crea en el MVP 1, después del scaffold de `backend/` y `frontend/` (ver tareas técnicas del MVP 1).
+
+**`.github/workflows/codeql.yml`**: escaneo de seguridad con CodeQL (`github/codeql-action`, lenguaje `javascript-typescript`) en push a `main`, pull requests y una vez por semana. Es gratis en repositorios públicos; en uno privado requiere GitHub Code Security, así que en ese caso se omite.
+
+**`.github/dependabot.yml`** (configuración, no workflow): actualizaciones semanales de `npm` en `/backend` y `/frontend`, y de `github-actions` en `/`. Agrupar las actualizaciones menores y de parche para limitar los pull requests.
+
 **`.github/workflows/daily-job.yml`** (desde el MVP 2):
 
 ```yaml

@@ -167,7 +167,11 @@ Escenario: Celular
 - Subida de archivos a Supabase Storage (bucket público `covers`, bucket privado `ebooks`).
 - Búsqueda con `pg_trgm` o tsvector.
 - Swagger en `/docs`.
-- GitHub Actions: lint y pruebas en cada push.
+- GitHub Actions (configurar después del scaffold de `backend/` y `frontend/`, cuando existan los scripts de `package.json`; detalle en la sección 7.3 de la guía):
+  - `.github/workflows/ci.yml`: en cada push y pull request, jobs separados para `backend` y `frontend` con `npm ci`, lint, typecheck, pruebas con cobertura (umbral 80%) y build.
+  - `npm audit --audit-level=high` como paso del CI.
+  - `.github/workflows/codeql.yml`: escaneo de seguridad de JavaScript/TypeScript en push a `main`, pull requests y una vez por semana.
+  - `.github/dependabot.yml`: actualizaciones semanales de npm en `backend/` y `frontend/`, y de GitHub Actions.
 - Despliegue: frontend en Vercel, backend en Render, variables de entorno en cada plataforma.
 - Mensaje de “cargando, el servidor está despertando” en el front cuando el API tarda.
 
