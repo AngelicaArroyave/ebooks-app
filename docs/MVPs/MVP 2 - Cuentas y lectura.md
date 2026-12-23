@@ -216,5 +216,5 @@ Escenario: Endpoint protegido
 ## Definición de terminado
 
 - Todas las historias cumplen sus criterios en el entorno desplegado.
-- Cobertura de al menos 60% en servicios de autenticación y licencias.
+- Cobertura de al menos 80% en servicios de autenticación y licencias.
 - Documentados en Swagger los nuevos endpoints.

@@ -10,7 +10,7 @@ Complementa `backend/CLAUDE.md` (sección Pruebas) y `backend-best-practices`. L
 ## Qué probar y qué no
 
 Prueba:
-- `*.service.ts`: cada RN, camino feliz y cada `AppError` posible. Es lo prioritario (cobertura mínima 60% aquí).
+- `*.service.ts`: cada RN, camino feliz y cada `AppError` posible. Es lo prioritario (cobertura mínima 80% en el backend).
 - Middlewares (`auth`, `requireRole`, `validate`, `errorHandler`) con `req/res/next` falsos.
 - Funciones puras: formateo, hashing de tokens, cálculo de fechas de vencimiento, esquemas Zod con casos límite.
 
@@ -99,7 +99,7 @@ Prueba lo que el negocio exige (entero, positivo, longitudes, uuid, coerción de
 
 ## Cobertura
 
-Meta: ≥ 60% en servicios de negocio, pero la cobertura mide líneas, no reglas. Primero cubre todas las RN; luego mira el reporte para huecos. El reporte requiere `@vitest/coverage-v8`, que **no está en la guía**: si falta, justifícaselo al usuario antes de instalarlo (CLAUDE.md raíz: dependencias solo las de la guía).
+Meta: ≥ 80% en el backend (umbral en `coverage.thresholds`), pero la cobertura mide líneas, no reglas. Primero cubre todas las RN; luego mira el reporte para huecos. El reporte requiere `@vitest/coverage-v8`, que **no está en la guía**: si falta, justifícaselo al usuario antes de instalarlo (CLAUDE.md raíz: dependencias solo las de la guía).
 
 ## Evita
 

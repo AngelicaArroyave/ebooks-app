@@ -165,4 +165,4 @@ Escenario: Error del frontend
 
 - Todas las historias cumplen sus criterios en el entorno desplegado.
 - Ningún camino otorga una licencia sin pago aprobado.
-- Cobertura de al menos 60% en servicios de pagos y comprobantes.
+- Cobertura de al menos 80% en servicios de pagos y comprobantes.

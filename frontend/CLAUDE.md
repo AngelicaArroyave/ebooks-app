@@ -32,10 +32,21 @@ src/
 ├── main.tsx            monta la app, Sentry y QueryClient
 ├── app/                router.tsx y providers.tsx
 ├── lib/                api.ts, format.ts (COP y fechas)
-├── components/ui/      Button, Input, Modal, Card, Pagination, Spinner...
-├── components/layout/  PublicLayout, AdminLayout, ProtectedRoute
+├── styles/theme.css    tokens del design system (@theme de Tailwind 4)
+├── components/ui/      design system (atomic design), se importa desde "@/components/ui"
+│   ├── atoms/          Button, Input, Badge, Spinner, Label, Icon
+│   ├── molecules/      FormField, BookCard, Pagination, Alert, StatusTag
+│   └── organisms/      DataTable, Modal, ConfirmDialog, BookGrid, Toast
+├── components/layout/  PublicLayout, AdminLayout, ProtectedRoute (plantillas)
 └── features/           auth, catalog, library, reader, checkout, account, admin
 ```
+
+Reglas del design system (HU-1.0):
+
+- Un átomo no importa de moléculas ni organismos; una molécula solo de átomos; un organismo de ambos.
+- `components/ui/` solo recibe props: no llama al API ni usa hooks de TanStack Query.
+- Lo que conoce el dominio (libros, órdenes, licencias) y trae sus propios datos va en `features/`.
+- Cada componente vive junto a su prueba: `Button.tsx` y `Button.test.tsx`.
 
 Cada carpeta de `features/` contiene sus páginas, componentes, hooks de TanStack Query (`useBooks`, `useCreateBook`) y los esquemas Zod de sus formularios. Las rutas por MVP están en la sección 5.6 de la guía.
 
@@ -46,7 +57,7 @@ Cada carpeta de `features/` contiene sus páginas, componentes, hooks de TanStac
 - Rutas protegidas con `ProtectedRoute`, que además valida el rol. Es solo experiencia de usuario: la seguridad real la valida el backend.
 - Los filtros y la búsqueda del catálogo viven en la URL (query string) para poder compartirla.
 - Valores en COP con `Intl.NumberFormat` desde `lib/format.ts`, sin decimales.
-- Componentes funcionales con hooks; una responsabilidad por componente. Componentes de UI reutilizables en `components/ui/`.
+- Componentes funcionales con hooks; una responsabilidad por componente. Componentes de UI reutilizables en `components/ui/` (átomos, moléculas, organismos). Antes de crear un componente nuevo en una pantalla, revisa si ya existe en el design system; colores, espaciados y tipografía salen de los tokens, no de valores sueltos.
 - Textos de interfaz en español.
 
 ## Diseño y accesibilidad
@@ -56,7 +67,8 @@ Cada carpeta de `features/` contiene sus páginas, componentes, hooks de TanStac
 - Contraste suficiente, navegación con teclado, foco visible y texto alternativo en las portadas.
 - Estados vacíos, de carga y de error en cada pantalla que consulte datos.
 - Modo oscuro (MVP 4): clase `dark` en `<html>`, variante `@custom-variant dark (&:where(.dark, .dark *))`, preferencia guardada en `localStorage` y respeto de la preferencia del sistema. El lector EPUB también cambia de tema.
-- Antes de diseñar pantallas nuevas, usa el skill `frontend-design` si está disponible, para evitar el aspecto genérico.
+- El diseño aprobado está en `docs/design/` (exportado de Claude Design, una carpeta por MVP: `MVP1`, `MVP2`...). Es la fuente de verdad visual: antes de implementar una pantalla o componente, abre su archivo allí y respeta colores, tipografía, espaciado y estructura. Si el diseño contradice un requerimiento o no cubre un estado (vacío, error, carga), avisa a la persona usuaria en vez de inventar.
+- El skill `frontend-design` solo se usa para pantallas que no tienen diseño en `docs/design/`.
 
 ## Lector EPUB (MVP 2)
 

@@ -197,7 +197,7 @@ Cada requerimiento indica el MVP en el que se entrega.
 | RNF-05 | **Control de acceso por roles** (Cliente, Soporte, Administrador) validado en el backend. |
 | RNF-06 | **Privacidad:** aceptación de términos y política de privacidad; eliminación de cuenta; datos personales mínimos. |
 | RNF-07 | **Observabilidad:** errores de front y back reportados a **Sentry**; logs estructurados en el backend. |
-| RNF-08 | **Calidad:** TypeScript estricto en todo el proyecto; ESLint y Prettier; pruebas unitarias en servicios de negocio (licencias, pagos, verificación) con al menos 60% de cobertura; pruebas e2e de los flujos críticos (registro, alquiler, pago). |
+| RNF-08 | **Calidad:** TypeScript estricto en todo el proyecto; ESLint y Prettier; pruebas unitarias en servicios de negocio (licencias, pagos, verificación) con al menos 80% de cobertura (backend y frontend); pruebas e2e de los flujos críticos (registro, alquiler, pago). |
 | RNF-09 | **CI/CD:** cada push ejecuta lint y pruebas en GitHub Actions; despliegue automático desde la rama principal. |
 | RNF-10 | **Documentación del API** con OpenAPI/Swagger. |
 | RNF-11 | **Costo cero:** todas las herramientas deben funcionar en su plan gratuito. |

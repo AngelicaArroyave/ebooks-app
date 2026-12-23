@@ -17,8 +17,8 @@ Estados: **Pendiente**, **Resuelto**.
 | 5 | "El archivo no se puede descargar" es más fuerte que la realidad | HU-2.9 | Pendiente |
 | 6 | `refresh_tokens` aparece en MVP 1 y en MVP 2 | HU-1.1 | Pendiente |
 | 7 | Esquema Prisma incremental y relaciones de `User` | HU-1.1 (migración `init_catalog`) | Pendiente |
-| 8 | Nombre del archivo de configuración de Prisma 7 | Configuración inicial | Pendiente |
-| 9 | Cobertura 60% frente a 80% de la v1, y exactitud del cron | Configuración inicial / HU-2.10 | Pendiente |
+| 8 | Nombre del archivo de configuración de Prisma 7 | Configuración inicial | Resuelto |
+| 9 | Cobertura 60% frente a 80% de la v1, y exactitud del cron | Configuración inicial / HU-2.10 | Parcial (cobertura resuelta, cron pendiente) |
 | 10 | Número de comprobante con `autoincrement` puede tener huecos | HU-3.5 | Pendiente |
 
 ## Detalle
@@ -108,13 +108,15 @@ Estados: **Pendiente**, **Resuelto**.
 
 **Acción:** al montar el backend, verificar el nombre en la documentación oficial de Prisma 7 y corregir la guía.
 
+**Decisión (Dec 22, 2026):** el archivo se llama `prisma.config.ts`. Guía 4.4 corregida.
+
 ### 9. Cobertura 60% frente a 80% de la v1, y exactitud del cron
 
 **Dónde:** RNF-08, RF-SIS-01.
 
 **Observaciones:**
 
-- La cobertura mínima bajó de 80% (v1) a 60% (v2). Parece decisión consciente; confirmarla.
+- La cobertura mínima bajó de 80% (v1) a 60% (v2). **Decisión (Dec 22, 2026):** vale 80% en backend y frontend (líneas, funciones, ramas y sentencias), como dice el `CLAUDE.md` raíz. Actualizados RNF-08, MVP 2, MVP 3 y los skills de backend.
 - Los workflows programados de GitHub Actions pueden retrasarse varios minutos, a veces más en horas de carga. "8:00 a.m." es aproximado. No afecta el acceso, porque este se valida en cada petición (RN-LIC-06), pero conviene que el aviso "vence mañana" no dependa de la hora exacta.
 
 ### 10. Número de comprobante con `autoincrement` puede tener huecos

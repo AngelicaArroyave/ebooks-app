@@ -106,7 +106,7 @@ JSON consistente: éxito devuelve el recurso (o `{ data, page, pageSize, total }
 - **Unitarias (Vitest):** mockea Prisma y proveedores externos en el borde del servicio (`vi.mock`). Un `describe` por servicio y un `it` por RN, con nombres que digan la regla: `it("rechaza comprar si hay un alquiler vigente del mismo libro")`. Cubre el camino feliz y cada `AppError`.
 - **Integración (Supertest):** `request(app)` contra `app.ts`, base de la rama `test` de Neon. Cada prueba crea sus datos y los limpia; no dependas del orden.
 - Prueba los límites: sin token (401), rol incorrecto (403), body inválido (400), recurso ajeno o inexistente (404).
-- Cobertura mínima 60% en servicios de negocio.
+- Cobertura mínima 80% (líneas, funciones, ramas y sentencias) en el backend.
 - Cada escenario Gherkin de la HU debe tener su prueba o quedar verificado a mano y anotado.
 
 ## Seguridad y operación

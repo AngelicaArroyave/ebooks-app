@@ -12,6 +12,7 @@ Antes de implementar, lee lo que corresponda. No inventes requisitos que contrad
 - `docs/Guia de configuracion del proyecto.md`: setup, esquema Prisma completo, despliegue y el mapa HU → tablas → endpoints (sección 8).
 - `docs/MVPs/MVP N - *.md`: historias de usuario (HU) con criterios Gherkin y definición de terminado.
 - `docs/Huecos y decisiones pendientes.md`: puntos abiertos. Antes de empezar una HU, revisa si tiene puntos pendientes allí. Si los tiene, plantea la decisión al usuario antes de escribir código y, al resolverla, actualiza ese archivo.
+- `docs/design/MVPN/`: diseño aprobado (exportado de Claude Design) con HTML y capturas por pantalla. Fuente de verdad visual del frontend; antes de implementar una pantalla o componente, revisa su diseño allí. Si no cubre un estado o contradice un requerimiento, pregunta.
 - `docs/Requerimientos para Alquiler.md`: versión 1, solo referencia histórica. No la uses para implementar.
 
 ## Estructura

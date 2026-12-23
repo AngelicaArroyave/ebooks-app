@@ -129,7 +129,7 @@ El código se compila con **tsup** (empaqueta y resuelve los imports), y `tsc` s
 
 ### 4.4 Configuración de Prisma
 
-Archivo de configuración creado por `prisma init` (`prisma7.config.ts` en Prisma 7.10+). Las migraciones usan la conexión **directa**:
+Archivo de configuración creado por `prisma init` (`prisma.config.ts`). Las migraciones usan la conexión **directa**:
 
 ```ts
 import "dotenv/config";
@@ -342,7 +342,12 @@ frontend/src/
 ├── lib/
 │   ├── api.ts             fetch con token, refresh automático y manejo de errores
 │   └── format.ts          formato COP, fechas
-├── components/ui/         Button, Input, Modal, Card, Pagination, Spinner...
+├── styles/
+│   └── theme.css          tokens del design system (@theme de Tailwind 4)
+├── components/ui/         design system (atomic design); index.ts re-exporta todo
+│   ├── atoms/             Button, Input, Badge, Spinner, Label, Icon
+│   ├── molecules/         FormField, BookCard, Pagination, Alert, StatusTag
+│   └── organisms/         DataTable, Modal, ConfirmDialog, BookGrid, Toast
 ├── components/layout/     PublicLayout, AdminLayout, ProtectedRoute
 ├── features/
 │   ├── auth/              login, registro, verificar código, recuperar contraseña
@@ -356,6 +361,8 @@ frontend/src/
 ```
 
 Cada carpeta de `features/` contiene sus páginas, componentes, hooks de TanStack Query (`useBooks`, `useCreateBook`) y esquemas Zod de formularios.
+
+Reglas de `components/ui/`: un átomo no importa de moléculas ni organismos, una molécula solo de átomos, un organismo de ambos. Solo reciben props (sin llamadas al API ni hooks de TanStack Query); lo que conoce el dominio y trae sus datos va en `features/`. Cada componente lleva su prueba al lado (`Button.test.tsx`).
 
 ### 5.5 Variables de entorno
 
@@ -863,6 +870,7 @@ Qué tablas y endpoints toca cada historia. Rutas del API sin el prefijo `/api`.
 
 | HU | Tablas | Endpoints | Pantallas |
 | --- | --- | --- | --- |
+| 1.0 Design system base | — | — | — (tokens y `components/ui/`) |
 | 1.1 Login admin | `users`, `refresh_tokens` | `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `GET /auth/me` | `/admin/login` |
 | 1.2 Autores, géneros, editoriales | `authors`, `genres`, `publishers` | `GET/POST /admin/authors`, `PATCH/DELETE /admin/authors/:id` (igual para `genres` y `publishers`) | `/admin/autores`, `/admin/generos`, `/admin/editoriales` |
 | 1.3 Crear y editar libros | `books`, `book_authors`, `book_genres` + Storage | `GET/POST /admin/books`, `GET/PATCH /admin/books/:id`, `POST /admin/books/:id/cover`, `POST /admin/books/:id/epub` | `/admin/libros`, `/admin/libros/nuevo`, `/admin/libros/:id` |
@@ -931,7 +939,7 @@ Qué tablas y endpoints toca cada historia. Rutas del API sin el prefijo `/api`.
 4. Frontend mínimo desplegado en Vercel llamando a `/api/health`.
 5. CI en GitHub Actions.
 6. Migración `init_catalog` y seed.
-7. HU-1.1 → 1.2 → 1.3 → 1.4 → 1.5 → 1.6 → 1.7, revisando 1.8 en cada pantalla.
+7. HU-1.0 (design system) → 1.1 → 1.2 → 1.3 → 1.4 → 1.5 → 1.6 → 1.7, revisando 1.8 en cada pantalla.
 
 Desplegar el esqueleto vacío primero (pasos 3 a 5) evita sorpresas de configuración al final.
 

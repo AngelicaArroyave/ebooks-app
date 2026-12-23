@@ -17,6 +17,45 @@ Tener el proyecto montado y desplegado, con un panel donde el administrador carg
 
 ## Historias de usuario
 
+### HU-1.0 Design system base
+
+Como equipo de desarrollo, quiero un sistema de diseño implementado como componentes reutilizables para que todas las pantallas sean consistentes y no se repitan estilos.
+
+Es una historia técnica del frontend (sin backend ni tablas). Parte del diseño de la etapa 0 de `docs/Pantallas a disenar.md`, exportado en `docs/design/MVP1/`; los tokens y componentes deben coincidir con ese diseño. Va primero porque las pantallas de HU-1.1 en adelante lo consumen.
+
+```gherkin
+Escenario: Tokens de diseño
+  Dado el archivo styles/theme.css con @theme de Tailwind 4
+  Entonces define colores (claro y oscuro), tipografía, espaciado, radios y sombras
+  Y los componentes usan solo esos tokens, sin valores sueltos
+  Y el modo oscuro solo se define aquí; su activación queda para HU-4.8
+
+Escenario: Estructura atómica
+  Entonces components/ui/ se organiza en atoms, molecules y organisms
+  Y un átomo no importa de moléculas ni organismos, y una molécula solo de átomos
+  Y los componentes de ui/ solo reciben props, sin llamadas al API
+
+Escenario: Componentes base
+  Entonces existen los átomos Button, Input, Badge, Spinner, Label e Icon
+  Y las moléculas FormField, BookCard, Pagination, Alert y StatusTag
+  Y los organismos DataTable, Modal, ConfirmDialog, BookGrid y Toast
+  Y cada uno se importa desde "@/components/ui"
+
+Escenario: Accesibilidad y celular
+  Cuando se usa cualquier componente en un ancho de 360 px
+  Entonces no hay desplazamiento horizontal
+  Y tiene foco visible, contraste suficiente y navegación con teclado
+
+Escenario: Estados
+  Entonces los componentes con datos o acciones cubren sus estados: normal, foco, deshabilitado, cargando y error
+```
+
+Notas:
+
+- Solo se construye lo que usa el MVP 1. Los componentes que solo necesiten MVP posteriores (por ejemplo, el formulario de pago) se agregan en su HU.
+- Cada componente lleva su prueba con Vitest y Testing Library (cobertura mínima 80%).
+- Opcional: una página `/design-system` solo en desarrollo que muestre todos los componentes.
+
 ### HU-1.1 Iniciar sesión como administrador
 
 Como administrador, quiero iniciar sesión en el panel para gestionar el catálogo.
@@ -177,7 +216,7 @@ Escenario: Celular
 
 ## Definición de terminado
 
-- Todas las historias cumplen sus criterios en el entorno desplegado.
+- Todas las historias (HU-1.0 a HU-1.8) cumplen sus criterios en el entorno desplegado.
 - Pruebas unitarias de los servicios de libros y autenticación.
 - README con instrucciones para correr el proyecto localmente.
 - Sin secretos en el repositorio.
