@@ -1,0 +1,8 @@
+# Configuración del flujo de specs
+#
+# AutoCreateBranch — controla si /spec-impl crea la rama de la HU.
+#   true  (por defecto) → /spec-impl crea y cambia a feature/HU-x.y-slug sin preguntar
+#   false               → /spec-impl pide confirmación [s/N] antes de crearla
+# Las ramas solo se crean al implementar. /spec nunca toca git.
+# Los commits no son configurables: el agente nunca los hace (los hace la persona usuaria).
+AutoCreateBranch: true
