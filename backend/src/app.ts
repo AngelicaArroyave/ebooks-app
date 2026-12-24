@@ -2,7 +2,9 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import { pinoHttp } from "pino-http";
+import swaggerUi from "swagger-ui-express";
 import { env } from "./config/env";
+import { openApiDocument } from "./docs/openapi";
 import { logger } from "./lib/logger";
 import { errorHandler } from "./middlewares/errorHandler";
 
@@ -17,5 +19,7 @@ app.use(pinoHttp({ logger }));
 app.get("/health", (_req, res) => {
   res.json({ ok: true });
 });
+
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(openApiDocument));
 
 app.use(errorHandler); // siempre al final
