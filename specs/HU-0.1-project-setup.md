@@ -1,6 +1,6 @@
 # SPEC HU-0.1 — Configuración inicial del proyecto
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **HU:** HU-0.1 (tareas técnicas de MVP 1 - Catálogo; número asignado en este spec)
 > **Depende de:** ninguna
 > **Fecha:** 2026-12-23
@@ -73,17 +73,17 @@ Frontend: una sola página provisional en `/`, con texto en español. No tiene d
 
 El MVP 1 no define escenarios Gherkin para estas tareas.
 
-- [ ] `npm ci` termina sin errores en `backend/` y en `frontend/`.
-- [ ] `lint`, `typecheck`, `test` y `build` pasan en ambas carpetas.
-- [ ] La cobertura es ≥ 80% en líneas, funciones, ramas y sentencias en ambas.
-- [ ] `vitest` falla si la cobertura baja del umbral (`coverage.thresholds`).
-- [ ] `npm run dev` y `npm start` (tras `build`) en `backend/` responden 200 con `{ "ok": true }` en `GET /health`.
-- [ ] `GET /docs/` muestra Swagger UI con `/health` documentado.
-- [ ] Si falta una variable de entorno, el backend no inicia y nombra la variable.
-- [ ] Con ambos servidores activos, `http://localhost:5173/api/health` responde `{ "ok": true }`.
-- [ ] La página provisional se ve a 360 px sin desplazamiento horizontal.
+- [x] `npm ci` termina sin errores en `backend/` y en `frontend/`.
+- [x] `lint`, `typecheck`, `test` y `build` pasan en ambas carpetas.
+- [x] La cobertura es ≥ 80% en líneas, funciones, ramas y sentencias en ambas.
+- [x] `vitest` falla si la cobertura baja del umbral (`coverage.thresholds`).
+- [x] `npm run dev` y `npm start` (tras `build`) en `backend/` responden 200 con `{ "ok": true }` en `GET /health`.
+- [x] `GET /docs/` muestra Swagger UI con `/health` documentado.
+- [x] Si falta una variable de entorno, el backend no inicia y nombra la variable.
+- [x] Con ambos servidores activos, `http://localhost:5173/api/health` responde `{ "ok": true }`.
+- [x] La página provisional se ve a 360 px sin desplazamiento horizontal.
 - [ ] `ci.yml` y `codeql.yml` pasan en GitHub (se verifica cuando la persona sube la rama).
-- [ ] No hay archivos `.env` ni secretos sin ignorar.
+- [x] No hay archivos `.env` ni secretos sin ignorar.
 
 ## Dependencias a instalar
 
